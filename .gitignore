@@ -4,3 +4,9 @@ prp/
 CLAUDE.md
 *.jar
 *.log
+shade/
+dist/
+credentials.json
+*.key
+*.pem
+*.p12
