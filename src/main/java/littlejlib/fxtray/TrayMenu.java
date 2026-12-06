@@ -55,18 +55,22 @@ final class TrayMenu {
         show(icon, edge, work, byKey);
     }
 
+    /// Shown first at opacity 0, then measured and placed: a hidden window's scene has let go of its
+    /// stylesheets, so measuring it before showing prints "Could not resolve" lookups and may misjudge the size.
     void show(Rectangle2D icon, Edge edge, Rectangle2D work, boolean byKey) {
         build();
         refresh();
+        keyboard = byKey;
+        enterHeld = tray.backend.enterHeld();
+        stage.setOpacity(0);
+        stage.show();
         root.applyCss();
         root.layout();
+        stage.sizeToScene();
         var p = Placement.card(icon, edge, work, root.prefWidth(-1) - 2 * INSET, root.prefHeight(-1) - 2 * INSET);
         stage.setX(p.getX() - INSET);
         stage.setY(p.getY() - INSET);
-        keyboard = byKey;
-        enterHeld = tray.backend.enterHeld();
-        stage.sizeToScene();
-        stage.show();
+        stage.setOpacity(1);
         stage.toFront();
         stage.requestFocus();
         tray.backend.front(stage);
