@@ -49,13 +49,24 @@
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-compiler-plugin</artifactId>
                 <version>3.14.1</version>
+                <executions>
+                    <execution>
+                        <id>default-testCompile</id>
+                        <configuration>
+                            <compilerArgs>
+                                <arg>--add-modules</arg><arg>java.logging</arg>
+                                <arg>--add-reads</arg><arg>littlejlib.fxtray=java.logging</arg>
+                            </compilerArgs>
+                        </configuration>
+                    </execution>
+                </executions>
             </plugin>
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-surefire-plugin</artifactId>
                 <version>3.5.5</version>
                 <configuration>
-                    <argLine>--enable-native-access=ALL-UNNAMED</argLine>
+                    <argLine>--enable-native-access=littlejlib.fxtray,javafx.graphics --add-modules java.logging --add-reads littlejlib.fxtray=java.logging</argLine>
                     <systemPropertyVariables>
                         <glass.platform>Headless</glass.platform>
                         <prism.order>sw</prism.order>

@@ -1,13 +1,8 @@
 package littlejlib.fxtray;
 
-import javafx.geometry.*;
-import javafx.scene.Cursor;
-import javafx.scene.control.Label;
-import javafx.scene.effect.DropShadow;
-import javafx.scene.image.*;
-import javafx.scene.layout.*;
-import javafx.scene.paint.*;
-import javafx.scene.text.*;
+import module javafx.controls;
+
+import javafx.scene.paint.Color;
 
 /// How the tray menu is drawn: a white card with a soft shadow, a glass header in the app's colour
 /// with its icon, name and status line, plain rows, a key legend. Built from JavaFX's own typed

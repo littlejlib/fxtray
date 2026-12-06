@@ -18,7 +18,7 @@ A system tray icon for JavaFX apps whose menu is drawn by JavaFX, done through F
 </dependency>
 ```
 
-JavaFX 25 or later is the app's own dependency. Run with `--enable-native-access=ALL-UNNAMED`.
+JavaFX 25 or later is the app's own dependency. On the classpath, run with `--enable-native-access=ALL-UNNAMED`. The jar is also the module `littlejlib.fxtray` (`requires littlejlib.fxtray;`, which brings `javafx.controls` along); a modular app runs with `--enable-native-access=littlejlib.fxtray`, and on macOS or Linux it adds `--add-modules java.desktop` while those platforms still use the java.awt fallback.
 
 ```java
 import static littlejlib.fxtray.FxTray.item;

@@ -1,18 +1,6 @@
 package littlejlib.fxtray;
 
-import javafx.animation.*;
-import javafx.application.Platform;
-import javafx.geometry.*;
-import javafx.scene.*;
-import javafx.scene.control.*;
-import javafx.scene.effect.DropShadow;
-import javafx.scene.image.*;
-import javafx.scene.input.*;
-import javafx.scene.layout.*;
-import javafx.scene.paint.*;
-import javafx.scene.text.*;
-import javafx.stage.*;
-import javafx.util.Duration;
+import module javafx.controls;
 
 import java.util.ArrayList;
 import java.util.List;
