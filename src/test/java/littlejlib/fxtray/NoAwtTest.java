@@ -21,6 +21,7 @@ class NoAwtTest {
     @Test void theNativeLayersHaveNoJavafx() throws IOException {
         assertEquals("[]", offenders(MAIN.resolve("win"), "javafx\\."));
         assertEquals("[]", offenders(MAIN.resolve("linux"), "javafx\\."));
+        assertEquals("[]", offenders(MAIN.resolve("mac"), "javafx\\."));
     }
 
     static String offenders(Path dir, String pattern) throws IOException {

@@ -134,10 +134,13 @@ public final class FxTray {
     static boolean windows() { return System.getProperty("os.name", "").startsWith("Windows"); }
 
     /// Windows: Shell_NotifyIcon. Linux: a StatusNotifierItem when a watcher is on the session bus.
+    /// macOS: an NSStatusItem with -Dlittlejlib.fxtray.mac=native, until it has passed its tests.
     /// Otherwise (macOS for now, or an old X11 tray) the java.awt fallback.
     Backend platform() {
         if (windows()) return new WinBackend(this);
-        if (System.getProperty("os.name", "").startsWith("Linux") && Sni.available()) return new LinuxBackend(this);
+        var os = System.getProperty("os.name", "");
+        if (os.startsWith("Linux") && Sni.available()) return new LinuxBackend(this);
+        if (os.startsWith("Mac") && "native".equals(System.getProperty("littlejlib.fxtray.mac"))) return new MacBackend(this);
         return awt();
     }
 

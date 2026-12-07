@@ -5,7 +5,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [windows-latest, ubuntu-latest]
+        os: [windows-latest, ubuntu-latest, macos-latest]
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
@@ -14,9 +14,21 @@ jobs:
           distribution: temurin
           java-version: '25'
           cache: maven
-      - name: Tests (Windows)
-        if: runner.os == 'Windows'
+      - name: Tests (Windows, macOS)
+        if: runner.os != 'Linux'
         run: mvn -B test
       - name: Tests on a private session bus (Linux)
         if: runner.os == 'Linux'
         run: dbus-run-session -- mvn -B test
+      - name: Status item on the real menu bar (macOS)
+        if: runner.os == 'macOS'
+        run: |
+          mvn -B -q dependency:build-classpath -Dmdep.outputFile=cp.txt -Dmdep.includeScope=test
+          java --enable-native-access=ALL-UNNAMED -cp "target/classes:target/test-classes:$(cat cp.txt)" littlejlib.fxtray.mac.MacTrayTrial target/menubar.png
+      - name: Menu bar screenshot
+        if: always() && runner.os == 'macOS'
+        uses: actions/upload-artifact@v4
+        with:
+          name: macos-menubar
+          path: target/menubar.png
+          if-no-files-found: ignore

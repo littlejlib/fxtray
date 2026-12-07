@@ -5,4 +5,5 @@ module littlejlib.fxtray {
     exports littlejlib.fxtray;
     exports littlejlib.fxtray.win;
     exports littlejlib.fxtray.linux;
+    exports littlejlib.fxtray.mac;
 }
