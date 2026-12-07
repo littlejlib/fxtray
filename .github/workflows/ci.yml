@@ -1,0 +1,22 @@
+name: ci
+on: [push, pull_request]
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+          cache: maven
+      - name: Tests (Windows)
+        if: runner.os == 'Windows'
+        run: mvn -B test
+      - name: Tests on a private session bus (Linux)
+        if: runner.os == 'Linux'
+        run: dbus-run-session -- mvn -B test

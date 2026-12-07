@@ -4,4 +4,5 @@ module littlejlib.fxtray {
     requires static java.desktop;
     exports littlejlib.fxtray;
     exports littlejlib.fxtray.win;
+    exports littlejlib.fxtray.linux;
 }

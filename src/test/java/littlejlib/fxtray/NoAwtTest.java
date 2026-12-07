@@ -18,8 +18,9 @@ class NoAwtTest {
         assertEquals("[AwtBackend.java]", offenders(MAIN, "java.awt|javax.imageio"));
     }
 
-    @Test void theNativeLayerHasNoJavafx() throws IOException {
+    @Test void theNativeLayersHaveNoJavafx() throws IOException {
         assertEquals("[]", offenders(MAIN.resolve("win"), "javafx\\."));
+        assertEquals("[]", offenders(MAIN.resolve("linux"), "javafx\\."));
     }
 
     static String offenders(Path dir, String pattern) throws IOException {

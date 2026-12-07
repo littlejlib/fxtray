@@ -53,6 +53,7 @@ The drawer is called with the exact size, 16 px at 100 % and 20 px at 125 %. If 
 ## Platforms
 
 - **Windows 10 and 11**: native, through `Shell_NotifyIconW` with `NOTIFYICON_VERSION_4`, on a daemon thread of its own that owns a hidden window and its message loop. The icon is uID 1 with no GUID, so Windows keeps each app's own choice to show its icon on the taskbar. The native layer (`littlejlib.fxtray.win`) has no JavaFX in it.
-- **macOS and Linux**: for now, java.awt's tray icon with the same JavaFX menu, opened at the pointer. Native backends are planned.
+- **Linux**: native, a StatusNotifierItem on the D-Bus session bus through libdbus (KDE, XFCE, waybar, and GNOME with the AppIndicator extension). Clicks come as Activate and ContextMenu, with the menu opened at the point the panel gives. Balloons are desktop notifications (`org.freedesktop.Notifications`, silent on request), and a click on one is reported. It registers again whenever the panel's watcher restarts. The native layer (`littlejlib.fxtray.linux`) has no JavaFX in it. A desktop with no StatusNotifierWatcher (an old X11 tray) gets the java.awt fallback.
+- **macOS**: for now, java.awt's tray icon with the same JavaFX menu, opened at the pointer. A native backend is planned.
 
 Apache License 2.0.

@@ -8,15 +8,16 @@ import java.awt.image.BufferedImage;
 import java.util.stream.IntStream;
 
 import javafx.application.Platform;
-import javafx.geometry.Rectangle2D;
-import javafx.stage.Screen;
 import javafx.stage.Stage;
 import littlejlib.fxtray.win.Edge;
 
-/// The java.awt fallback, for macOS and Linux only until their FFM backends pass their tests:
+import static littlejlib.fxtray.Screens.*;
+
+/// The java.awt fallback: macOS until its FFM backend passes its tests, and a Linux desktop with no
+/// StatusNotifierWatcher (an old X11 tray).
 /// AWT's icon, the same JavaFX menu at the cursor. FxTray loads it by name, so Windows never loads
 /// AWT. AWT cannot tell a balloon click from a double click, has no quiet balloon, and no keyboard
-/// opening; those work on Windows only.
+/// opening; the native backends have them.
 final class AwtBackend implements Backend {
 
     static final int[] SIZES = { 16, 20, 22, 24, 32, 40, 44, 48, 64 };
@@ -70,12 +71,5 @@ final class AwtBackend implements Backend {
         var out = new BufferedImage(size, size, BufferedImage.TYPE_INT_ARGB);
         out.setRGB(0, 0, size, size, px, 0, size);
         return out;
-    }
-
-    static Rectangle2D point(double x, double y) { return new Rectangle2D(x, y, 1, 1); }
-
-    static Rectangle2D work(double x, double y) {
-        var s = Screen.getScreensForRectangle(x, y, 1, 1);
-        return (s.isEmpty() ? Screen.getPrimary() : s.getFirst()).getVisualBounds();
     }
 }

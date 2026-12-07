@@ -7,10 +7,12 @@ import javafx.application.Platform;
 import javafx.geometry.Rectangle2D;
 import javafx.scene.control.MenuItem;
 import javafx.scene.image.Image;
+import littlejlib.fxtray.linux.Sni;
 import littlejlib.fxtray.win.Edge;
 
-/// A system tray icon whose menu is drawn by JavaFX. On Windows it is Shell_NotifyIcon through FFM,
-/// with no java.awt; on macOS and Linux, for now, java.awt's icon with the same JavaFX menu.
+/// A system tray icon whose menu is drawn by JavaFX, through FFM and with no java.awt: on Windows
+/// Shell_NotifyIcon, on Linux a StatusNotifierItem over D-Bus. On macOS, for now, java.awt's icon
+/// with the same JavaFX menu.
 ///
 ///     var tray = FxTray.of("myapp")
 ///         .icon((size, theme) -> Icons.draw(size, theme))
@@ -77,7 +79,7 @@ public final class FxTray {
         if (!Platform.isFxApplicationThread()) throw new IllegalStateException("FxTray.install() runs on the JavaFX thread");
         if (drawer == null) throw new IllegalStateException("FxTray needs an icon");
         Platform.setImplicitExit(false);
-        var b = windows() ? new WinBackend(this) : awt();
+        var b = platform();
         if (b == null || !b.install()) return false;
         backend = b;
         menu = new TrayMenu(this);
@@ -131,7 +133,15 @@ public final class FxTray {
 
     static boolean windows() { return System.getProperty("os.name", "").startsWith("Windows"); }
 
-    /// By name, so that the JVM on Windows never loads a java.awt class.
+    /// Windows: Shell_NotifyIcon. Linux: a StatusNotifierItem when a watcher is on the session bus.
+    /// Otherwise (macOS for now, or an old X11 tray) the java.awt fallback.
+    Backend platform() {
+        if (windows()) return new WinBackend(this);
+        if (System.getProperty("os.name", "").startsWith("Linux") && Sni.available()) return new LinuxBackend(this);
+        return awt();
+    }
+
+    /// By name, so that the JVM never loads a java.awt class where it is not needed.
     Backend awt() {
         try { return (Backend) Class.forName("littlejlib.fxtray.AwtBackend").getDeclaredConstructor(FxTray.class).newInstance(this); }
         catch (ReflectiveOperationException | LinkageError e) { return null; }
