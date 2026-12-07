@@ -37,6 +37,9 @@ public final class MacTrayTrial {
                 check("tooltip reads back", "fxtray trial".equals(text(call(tray.button, "toolTip"))));
                 check("the button has the image", !call(tray.button, "image").equals(NULL));
                 System.out.println("menu bar dark: " + MacTray.darkMenuBar());
+                var fx = littlejlib.fxtray.FxTray.of("fxtray trial 2").icon(new javafx.scene.image.WritableImage(36, 36));
+                check("FxTray.install() goes through the native backend", fx.install());
+                fx.remove();
             } catch (Throwable t) { t.printStackTrace(); check("no exception", false); }
             up.countDown();
         });

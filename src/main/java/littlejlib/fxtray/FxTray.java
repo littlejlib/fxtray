@@ -11,8 +11,7 @@ import littlejlib.fxtray.linux.Sni;
 import littlejlib.fxtray.win.Edge;
 
 /// A system tray icon whose menu is drawn by JavaFX, through FFM and with no java.awt: on Windows
-/// Shell_NotifyIcon, on Linux a StatusNotifierItem over D-Bus. On macOS, for now, java.awt's icon
-/// with the same JavaFX menu.
+/// Shell_NotifyIcon, on Linux a StatusNotifierItem over D-Bus, on macOS an NSStatusItem.
 ///
 ///     var tray = FxTray.of("myapp")
 ///         .icon((size, theme) -> Icons.draw(size, theme))
@@ -134,20 +133,13 @@ public final class FxTray {
     static boolean windows() { return System.getProperty("os.name", "").startsWith("Windows"); }
 
     /// Windows: Shell_NotifyIcon. Linux: a StatusNotifierItem when a watcher is on the session bus.
-    /// macOS: an NSStatusItem with -Dlittlejlib.fxtray.mac=native, until it has passed its tests.
-    /// Otherwise (macOS for now, or an old X11 tray) the java.awt fallback.
+    /// macOS: an NSStatusItem. Anywhere else, or a Linux desktop with no watcher: no tray.
     Backend platform() {
         if (windows()) return new WinBackend(this);
         var os = System.getProperty("os.name", "");
+        if (os.startsWith("Mac")) return new MacBackend(this);
         if (os.startsWith("Linux") && Sni.available()) return new LinuxBackend(this);
-        if (os.startsWith("Mac") && "native".equals(System.getProperty("littlejlib.fxtray.mac"))) return new MacBackend(this);
-        return awt();
-    }
-
-    /// By name, so that the JVM never loads a java.awt class where it is not needed.
-    Backend awt() {
-        try { return (Backend) Class.forName("littlejlib.fxtray.AwtBackend").getDeclaredConstructor(FxTray.class).newInstance(this); }
-        catch (ReflectiveOperationException | LinkageError e) { return null; }
+        return null;
     }
 
     static void fx(Runnable r) { if (Platform.isFxApplicationThread()) r.run(); else Platform.runLater(r); }

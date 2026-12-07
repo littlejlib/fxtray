@@ -5,7 +5,7 @@ import javafx.geometry.Rectangle2D;
 import littlejlib.fxtray.win.Edge;
 
 /// Where the menu's card goes: beside the taskbar, against the icon, on whichever edge the taskbar
-/// is, inside the work area. With no edge (the java.awt fallback gives only the cursor), the card's
+/// is, inside the work area. With no edge (a Linux panel gives only a point), the card's
 /// bottom-right corner goes at the point, or its top-right when there is no room above.
 /// All in the JavaFX units of one screen; pure, so PlacementTest covers every edge.
 final class Placement {

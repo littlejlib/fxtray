@@ -14,8 +14,9 @@ class NoAwtTest {
 
     static final Path MAIN = Path.of("src/main/java/littlejlib/fxtray");
 
-    @Test void onlyTheFallbackTouchesAwt() throws IOException {
-        assertEquals("[AwtBackend.java]", offenders(MAIN, "java.awt|javax.imageio"));
+    @Test void nothingTouchesAwt() throws IOException {
+        assertEquals("[]", offenders(MAIN, "java.awt|javax.imageio"));
+        assertEquals(false, Files.readString(Path.of("src/main/java/module-info.java")).contains("java.desktop"));
     }
 
     @Test void theNativeLayersHaveNoJavafx() throws IOException {
