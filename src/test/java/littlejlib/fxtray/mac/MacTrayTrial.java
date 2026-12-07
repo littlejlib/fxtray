@@ -6,7 +6,9 @@ import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.TimeUnit;
 
 import javafx.application.Platform;
+import javafx.scene.image.WritableImage;
 import javafx.stage.Screen;
+import littlejlib.fxtray.FxTray;
 import littlejlib.fxtray.Png;
 
 import static littlejlib.fxtray.mac.Objc.*;
@@ -37,7 +39,7 @@ public final class MacTrayTrial {
                 check("tooltip reads back", "fxtray trial".equals(text(call(tray.button, "toolTip"))));
                 check("the button has the image", !call(tray.button, "image").equals(NULL));
                 System.out.println("menu bar dark: " + MacTray.darkMenuBar());
-                var fx = littlejlib.fxtray.FxTray.of("fxtray trial 2").icon(new javafx.scene.image.WritableImage(36, 36));
+                var fx = FxTray.of("fxtray trial 2").icon(new WritableImage(36, 36));
                 check("FxTray.install() goes through the native backend", fx.install());
                 fx.remove();
             } catch (Throwable t) { t.printStackTrace(); check("no exception", false); }
