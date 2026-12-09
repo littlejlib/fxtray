@@ -1,0 +1,252 @@
+{
+ "reflection": [
+  {
+   "type": "littlejlib.fxtray.win.NativeTray",
+   "methods": [
+    {
+     "name": "proc",
+     "parameterTypes": [
+      "java.lang.foreign.MemorySegment",
+      "int",
+      "long",
+      "long"
+     ]
+    }
+   ]
+  }
+ ],
+ "foreign": {
+  "downcalls": [
+   {
+    "returnType": "void*",
+    "parameterTypes": [
+     "void*"
+    ]
+   },
+   {
+    "returnType": "jint",
+    "parameterTypes": []
+   },
+   {
+    "returnType": "jshort",
+    "parameterTypes": [
+     "void*"
+    ]
+   },
+   {
+    "returnType": "jint",
+    "parameterTypes": [
+     "void*",
+     "void*"
+    ]
+   },
+   {
+    "returnType": "void*",
+    "parameterTypes": [
+     "jint",
+     "void*",
+     "void*",
+     "jint",
+     "jint",
+     "jint",
+     "jint",
+     "jint",
+     "void*",
+     "void*",
+     "void*",
+     "void*"
+    ]
+   },
+   {
+    "returnType": "jlong",
+    "parameterTypes": [
+     "void*",
+     "jint",
+     "jlong",
+     "jlong"
+    ]
+   },
+   {
+    "returnType": "jint",
+    "parameterTypes": [
+     "void*",
+     "void*",
+     "jint",
+     "jint"
+    ]
+   },
+   {
+    "returnType": "jint",
+    "parameterTypes": [
+     "void*"
+    ]
+   },
+   {
+    "returnType": "jlong",
+    "parameterTypes": [
+     "void*"
+    ]
+   },
+   {
+    "returnType": "jint",
+    "parameterTypes": [
+     "void*",
+     "jint",
+     "jlong",
+     "jlong"
+    ]
+   },
+   {
+    "returnType": "void",
+    "parameterTypes": [
+     "jint"
+    ]
+   },
+   {
+    "returnType": "jint",
+    "parameterTypes": [
+     "jint",
+     "jint"
+    ]
+   },
+   {
+    "returnType": "void*",
+    "parameterTypes": [
+     "void*",
+     "void*"
+    ]
+   },
+   {
+    "returnType": "void*",
+    "parameterTypes": [
+     "void*",
+     "void*",
+     "void*",
+     "void*"
+    ]
+   },
+   {
+    "returnType": "void*",
+    "parameterTypes": []
+   },
+   {
+    "returnType": "jint",
+    "parameterTypes": [
+     "jint",
+     "jint",
+     "jint"
+    ]
+   },
+   {
+    "returnType": "void",
+    "parameterTypes": [
+     "void*",
+     "jint"
+    ]
+   },
+   {
+    "returnType": "jshort",
+    "parameterTypes": [
+     "jint"
+    ]
+   },
+   {
+    "returnType": "void*",
+    "parameterTypes": [
+     "void*",
+     "jint"
+    ]
+   },
+   {
+    "returnType": "void*",
+    "parameterTypes": [
+     "void*",
+     "jint",
+     "jint",
+     "jint",
+     "jint",
+     "jint",
+     "jint"
+    ]
+   },
+   {
+    "returnType": "jint",
+    "parameterTypes": [
+     "jint",
+     "void*"
+    ]
+   },
+   {
+    "returnType": "jlong",
+    "parameterTypes": [
+     "jint",
+     "void*"
+    ]
+   },
+   {
+    "returnType": "void*",
+    "parameterTypes": [
+     "void*",
+     "void*",
+     "void*",
+     "void*",
+     "void*",
+     "jint"
+    ]
+   },
+   {
+    "returnType": "jint",
+    "parameterTypes": [
+     "void*",
+     "jint",
+     "void*",
+     "void*"
+    ]
+   },
+   {
+    "returnType": "void*",
+    "parameterTypes": [
+     "void*",
+     "void*",
+     "jint",
+     "void*",
+     "void*",
+     "jint"
+    ]
+   },
+   {
+    "returnType": "void*",
+    "parameterTypes": [
+     "jint",
+     "jint",
+     "jint",
+     "jint",
+     "void*"
+    ]
+   },
+   {
+    "returnType": "jint",
+    "parameterTypes": [
+     "void*",
+     "void*",
+     "void*",
+     "jint",
+     "void*",
+     "void*",
+     "void*"
+    ]
+   }
+  ],
+  "upcalls": [
+   {
+    "returnType": "jlong",
+    "parameterTypes": [
+     "void*",
+     "jint",
+     "jlong",
+     "jlong"
+    ]
+   }
+  ]
+ }
+}
