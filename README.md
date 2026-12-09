@@ -14,7 +14,7 @@ A system tray icon for JavaFX apps whose menu is drawn by JavaFX, done through F
 <dependency>
     <groupId>io.github.littlejlib</groupId>
     <artifactId>littlejlib-fxtray</artifactId>
-    <version>0.1-SNAPSHOT</version>
+    <version>0.1</version>
 </dependency>
 ```
 
